@@ -7,6 +7,8 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 import webhookRoutes from "./routes/webhookRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
 
 // Load .env values and connect to the database
 connectDB();
@@ -29,6 +31,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/users", userRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
 // Routes will be added here
 
 // Error middlewares must always be LAST
