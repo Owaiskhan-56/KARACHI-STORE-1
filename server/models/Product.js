@@ -12,6 +12,8 @@ const productSchema = new mongoose.Schema(
     embroidery: { type: String, default: "" },  // e.g. Sindhi Embroidery, Mirror Work
     sizes: [{ type: String }],
     colors: [{ type: String }],
+
+    
     images: [
       {
         url: { type: String, required: true },

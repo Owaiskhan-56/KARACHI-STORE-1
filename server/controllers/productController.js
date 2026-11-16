@@ -1,5 +1,6 @@
 import Product from "../models/Product.js";
 import cloudinary, { uploadImage } from "../config/cloudinary.js";
+import ApiFeatures from "../utils/apiFeatures.js";
 
 // "S,M,L" -> ["S","M","L"]
 const toArray = (value) =>
@@ -15,6 +16,45 @@ const uploadImages = async (files) => {
     images.push({ url: result.secure_url, public_id: result.public_id });
   }
   return images;
+};
+
+// GET /api/products  (public)
+export const getProducts = async (req, res) => {
+  const limit = Number(req.query.limit) || 12;
+  const page = Number(req.query.page) || 1;
+
+  // count with the same search and filters (no pagination)
+  const total = await new ApiFeatures(Product.find(), req.query)
+    .search()
+    .filter()
+    .query.countDocuments();
+
+  const products = await new ApiFeatures(Product.find(), req.query)
+    .search()
+    .filter()
+    .sort()
+    .paginate()
+    .query.populate("category", "name");
+
+  res.json({
+    success: true,
+    total,
+    page,
+    pages: Math.ceil(total / limit),
+    products,
+  });
+};
+
+// GET /api/products/:id  (public)
+export const getProductById = async (req, res) => {
+  const product = await Product.findById(req.params.id).populate("category", "name");
+
+  if (!product) {
+    res.status(404);
+    throw new Error("Product not found");
+  }
+
+  res.json({ success: true, product });
 };
 
 // POST /api/products  (admin)
