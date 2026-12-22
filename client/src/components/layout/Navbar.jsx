@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { FaShoppingCart, FaHeart } from "react-icons/fa";
 import { Show, UserButton } from "@clerk/react";
+import { useCart } from "../../context/CartContext";
 
 const links = [
   { name: "Home", path: "/" },
@@ -8,6 +9,8 @@ const links = [
 ];
 
 const Navbar = () => {
+  const { cartCount } = useCart();
+
   return (
     <header className="bg-primary text-white shadow-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
@@ -30,15 +33,23 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-4 text-lg">
-          <Link to="/wishlist" className="hover:text-gold"><FaHeart /></Link>
-          <Link to="/cart" className="hover:text-gold"><FaShoppingCart /></Link>
+          <Link to="/wishlist" className="hover:text-gold">
+            <FaHeart />
+          </Link>
 
-          {/* Signed in: profile button with sign out */}
+          <Link to="/cart" className="relative hover:text-gold">
+            <FaShoppingCart />
+            {cartCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-primary-dark">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
           <Show when="signed-in">
             <UserButton />
           </Show>
 
-          {/* Signed out: sign in link */}
           <Show when="signed-out">
             <Link
               to="/sign-in"

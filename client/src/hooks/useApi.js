@@ -2,8 +2,6 @@ import { useMemo } from "react";
 import { useAuth } from "@clerk/react";
 import api from "../services/api";
 
-// Use this hook for APIs that need login (cart, orders, profile...)
-// It adds the Clerk token to every request
 const useApi = () => {
   const { getToken } = useAuth();
 

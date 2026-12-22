@@ -1,5 +1,4 @@
 import { getAuth } from "@clerk/express";
-
 // Allows only signed-in users
 export const protect = (req, res, next) => {
   const { userId } = getAuth(req);
