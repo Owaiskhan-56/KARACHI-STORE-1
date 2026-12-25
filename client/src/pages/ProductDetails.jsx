@@ -9,6 +9,7 @@ import StarRating from "../components/review/StarRating";
 import ReviewList from "../components/review/ReviewList";
 import ReviewForm from "../components/review/ReviewForm";
 import { formatPrice } from "../utils/formatPrice";
+import WishlistButton from "../components/product/WishlistButton";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -131,7 +132,10 @@ const ProductDetails = () => {
             {product.category?.name}
           </p>
 
-          <h1 className="mt-1 text-3xl font-bold text-primary">{product.name}</h1>
+           <div className="mt-1 flex items-start justify-between gap-3">
++            <h1 className="text-3xl font-bold text-primary">{product.name}</h1>
++            <WishlistButton productId={product._id} className="border border-gray-200" />
++          </div>
 
           <div className="mt-2 flex items-center gap-2">
             <StarRating value={product.ratings} />
