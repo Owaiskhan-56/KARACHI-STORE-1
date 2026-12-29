@@ -8,6 +8,8 @@ import Wishlist from "./pages/Wishlist";
 import Profile from "./pages/Profile";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
+import MyOrders from "./pages/MyOrders";
+import OrderDetails from "./pages/OrderDetails";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import NotFound from "./pages/NotFound";
@@ -33,6 +35,8 @@ const App = () => {
           <Route path="profile" element={<Profile />} />
           <Route path="checkout" element={<Checkout />} />
           <Route path="order-success/:id" element={<OrderSuccess />} />
+          <Route path="my-orders" element={<MyOrders />} />
+<Route path="orders/:id" element={<OrderDetails />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

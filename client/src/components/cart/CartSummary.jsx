@@ -4,7 +4,7 @@ import { FREE_SHIPPING_ABOVE } from "../../utils/constants";
 
 const CartSummary = ({ itemsPrice, shippingPrice, totalPrice }) => {
   const remaining = FREE_SHIPPING_ABOVE - itemsPrice;
-
+  
   return (
     <div className="h-fit rounded-lg bg-white p-5 shadow">
       <h2 className="text-lg font-bold text-primary">Order Summary</h2>
